@@ -1,8 +1,11 @@
 import InkDriftHero from './InkDriftHero'
+import Preview from './prototypes/Preview'
 
 const ink = 'text-[#141a2e]'
 
 export default function App() {
+  const proto = new URLSearchParams(location.search).get('shader')
+  if (proto) return <Preview id={proto} />
   return (
     <section className={`relative h-dvh min-h-[640px] overflow-hidden font-[Geist,sans-serif] ${ink}`}>
       <InkDriftHero />
