@@ -8,6 +8,8 @@ import { TideContours } from './custom/TideContours'
 import { PenTrace } from './custom/PenTrace'
 import { RainOnGlass } from './custom/RainOnGlass'
 import { SoapFilm } from './custom/SoapFilm'
+import { SilkBundle } from './custom/SilkBundle'
+import { LineField } from './custom/LineField'
 
 // Work-in-progress prototypes from the Shaders canvas, viewable at /?shader=<id>.
 // Once one is chosen it moves to src/shaders/<name>/ like pigment-bloom.
@@ -61,6 +63,18 @@ const prototypes: Record<string, Proto> = {
     hint: 'Drag · stir the film',
     light: false,
     shader: <CustomShader src={SoapFilm} />,
+  },
+  silk: {
+    title: ['Pull one thread,', 'the whole cloth answers.'],
+    hint: 'Move your cursor · part the threads',
+    light: false,
+    shader: <CustomShader src={SilkBundle} />,
+  },
+  lines: {
+    title: ['Pull one thread,', 'the whole cloth answers.'],
+    hint: 'Move your cursor · bend the lines',
+    light: false,
+    shader: <CustomShader src={LineField} />,
   },
 }
 
