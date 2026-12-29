@@ -60,7 +60,7 @@ const prototypes: Record<string, Proto> = {
   soap: {
     title: ['Thin as a film,', 'and it holds.'],
     hint: 'Drag · stir the film',
-    light: true,
+    light: false,
     shader: <CustomShader src={SoapFilm} />,
   },
   headline: {
