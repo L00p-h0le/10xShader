@@ -17,9 +17,9 @@ export const Blinds = defineShader({
     lightFrom: {default: {x: 1, y: 0.4}, ui: {type: 'position', label: 'Window side', group: 'Light'}},
     reach: {default: 1.5, ui: {type: 'range', min: 0.3, max: 3, step: 0.05, label: 'Light reach', group: 'Light'}},
     angle: {default: 8, ui: {type: ['range', 'map'], min: -45, max: 45, step: 0.5, label: 'Slat tilt', group: 'Blind'}},
-    period: {default: 0.2, ui: {type: ['range', 'map'], min: 0.04, max: 0.6, step: 0.005, label: 'Slat spacing', group: 'Blind'}},
+    period: {default: 0.22, ui: {type: ['range', 'map'], min: 0.04, max: 0.6, step: 0.005, label: 'Slat spacing', group: 'Blind'}},
     duty: {default: 0.55, ui: {type: ['range', 'map'], min: 0.1, max: 0.9, step: 0.01, label: 'Open share', group: 'Blind'}},
-    soft: {default: 0.45, ui: {type: ['range', 'map'], min: 0, max: 1, step: 0.01, label: 'Edge softness', group: 'Blind'}},
+    soft: {default: 0.25, ui: {type: ['range', 'map'], min: 0, max: 1, step: 0.01, label: 'Edge softness', group: 'Blind'}},
     drift: {default: 0.004, ui: {type: 'range', min: 0, max: 0.05, step: 0.0005, label: 'Sun drift', group: 'Blind'}},
     plaster: {default: 0.05, ui: {type: 'range', min: 0, max: 0.3, step: 0.01, label: 'Plaster texture', group: 'Colors'}},
     handSize: {default: 0.16, ui: {type: 'range', min: 0.03, max: 0.5, step: 0.01, label: 'Shadow size', group: 'Interaction'}},
@@ -48,8 +48,11 @@ export const Blinds = defineShader({
     let x = q.x * cos(a) - q.y * sin(a);
     let phase = fract((x + time * drift) / period);
     let half = duty * 0.5;
-    let band = 1.0 - smoothstep(half * (1.0 - soft), half * (1.0 + soft), abs(phase - 0.5));
-    let fall = 1.0 - smoothstep(0.0, reach, length((uv - lightFrom) * vec2f(aspect, 1.0)));
+    // Shadows are crisp near the window and blur with distance from it.
+    let dist = length((uv - lightFrom) * vec2f(aspect, 1.0));
+    let softHere = soft * mix(0.2, 1.0, clamp(dist / reach, 0.0, 1.0));
+    let band = 1.0 - smoothstep(half * (1.0 - softHere), half * (1.0 + softHere), abs(phase - 0.5));
+    let fall = 1.0 - smoothstep(0.0, reach, dist);
     let n = grain(uv).x * plaster;
     let h = aim(vec2f(0.5));
     let hp = (uv - h.xy) * vec2f(aspect, 1.0) / handSize;

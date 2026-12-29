@@ -3,7 +3,7 @@ import { Shader, CustomShader } from 'shaders/react'
 import { Threads } from './custom/Threads'
 import { Blinds } from './custom/Blinds'
 import { HalftoneDusk } from './custom/HalftoneDusk'
-import { BreathingHorizon } from './custom/BreathingHorizon'
+import { HorizonHem } from './custom/HorizonHem'
 import { TideContours } from './custom/TideContours'
 import { PenTrace } from './custom/PenTrace'
 import { RainOnGlass } from './custom/RainOnGlass'
@@ -33,11 +33,11 @@ const prototypes: Record<string, Proto> = {
     light: false,
     shader: <CustomShader src={HalftoneDusk} horizon={2.8} lift={0.03} waveAmp={0.1} />,
   },
-  horizon: {
+  hem: {
     title: ['Breathe in,', 'the view changes.'],
-    hint: 'Move your cursor · the horizon leans',
+    hint: 'Move your cursor · the light gathers',
     light: false,
-    shader: <CustomShader src={BreathingHorizon} />,
+    shader: <CustomShader src={HorizonHem} />,
   },
   tide: {
     title: ['The ground is still,', 'the water is not.'],
