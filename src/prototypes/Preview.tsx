@@ -8,11 +8,10 @@ import { TideContours } from './custom/TideContours'
 import { PenTrace } from './custom/PenTrace'
 import { RainOnGlass } from './custom/RainOnGlass'
 import { SoapFilm } from './custom/SoapFilm'
-import { HeadlineLight } from './custom/HeadlineLight'
 
 // Work-in-progress prototypes from the Shaders canvas, viewable at /?shader=<id>.
 // Once one is chosen it moves to src/shaders/<name>/ like pigment-bloom.
-type Proto = { title: [string, string]; hint: string; light: boolean; shader: ReactNode; headlineInShader?: boolean }
+type Proto = { title: [string, string]; hint: string; light: boolean; shader: ReactNode }
 
 const prototypes: Record<string, Proto> = {
   threads: {
@@ -63,13 +62,6 @@ const prototypes: Record<string, Proto> = {
     light: false,
     shader: <CustomShader src={SoapFilm} />,
   },
-  headline: {
-    title: ['', ''],
-    hint: 'Move your cursor · a draught over the letters',
-    light: false,
-    headlineInShader: true,
-    shader: <CustomShader src={HeadlineLight} />,
-  },
 }
 
 export default function Preview({ id }: { id: string }) {
@@ -93,12 +85,12 @@ export default function Preview({ id }: { id: string }) {
         </nav>
       </header>
 
-      <div className={`absolute left-6 max-w-[820px] md:left-16 ${proto.headlineInShader ? 'top-[58%]' : 'top-[34%]'}`}>
-        {!proto.headlineInShader && <h1 className="mb-7 font-['Instrument_Serif',serif] text-[clamp(52px,6.5vw,96px)] leading-[1.02] tracking-[-0.02em]">
+      <div className="absolute left-6 top-[34%] max-w-[820px] md:left-16">
+        <h1 className="mb-7 font-['Instrument_Serif',serif] text-[clamp(52px,6.5vw,96px)] leading-[1.02] tracking-[-0.02em]">
           {proto.title[0]}
           <br />
           <em className={accent}>{proto.title[1]}</em>
-        </h1>}
+        </h1>
         <p className={`max-w-[520px] text-[clamp(16px,1.3vw,20px)] leading-snug ${muted}`}>
           A studio for brands that would rather be remembered slowly than noticed fast.
         </p>
